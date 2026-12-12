@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>같이 날기</title>
+<link rel="icon" href="img/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="img/icon-32.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; background: #f6f8fa; font-family: Pretendard, system-ui, sans-serif; color: #1f2328; }
+  body { display: flex; flex-direction: column; }
+  .banner { position: relative; display: flex; align-items: center; justify-content: center; height: 200px; padding: 0 40px; overflow: hidden;
+            background: linear-gradient(90deg, #e6e0d6 0%, #ece7df 40%, #f4f1ec 100%); color: #09090b; flex-shrink: 0; }
+  .banner-art { position: absolute; left: 0; top: 0; height: 100%; width: auto; object-fit: cover;
+                -webkit-mask-image: linear-gradient(270deg, transparent 0%, #000 22%); mask-image: linear-gradient(270deg, transparent 0%, #000 22%); }
+  .banner-text { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; max-width: 560px; }
+  .banner small { font-size: 13px; font-weight: 600; color: #71717a; letter-spacing: .02em; }
+  .banner b { font-size: 28px; font-weight: 800; line-height: 1.25; }
+  .banner span { font-size: 15px; color: #52525b; }
+  .banner-links { display: flex; gap: 8px; margin-top: 10px; }
+  .banner a { color: #09090b; background: rgba(255,255,255,.8); text-decoration: none; font-size: 13px; font-weight: 600; padding: 7px 12px; border: 1px solid #d4d4d8; border-radius: 6px; }
+  .banner a:hover { background: #fff; }
+  .banner a:active { transform: scale(0.97); }
+  @media (max-width: 760px) {
+    .banner { height: 150px; padding: 0 16px; }
+    .banner-art { opacity: .55; }
+    .banner b { font-size: 20px; } .banner span, .banner small { display: none; }
+  }
+  nav { display: flex; justify-content: center; padding: 10px; background: #fff; border-bottom: 1px solid #e4e4e7; }
+  .tabs { display: flex; gap: 4px; padding: 4px; background: #f4f4f5; border-radius: 12px; }
+  nav button { border: 0; background: transparent; min-width: 160px; padding: 12px 28px; border-radius: 9px; font: inherit; font-size: 17px; font-weight: 600; color: #71717a; cursor: pointer; }
+  nav button:hover { color: #09090b; }
+  nav button:active { transform: scale(0.97); }
+  nav button[aria-selected="true"] { background: #fff; color: #09090b; font-weight: 700; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+  nav small { color: #a1a1aa; font-size: 13px; font-weight: 500; margin-left: 6px; }
+  @media (max-width: 480px) { nav button { min-width: 0; padding: 10px 16px; font-size: 15px; } }
+  iframe { flex: 1; width: 100%; border: 0; display: none; }
+  iframe.on { display: block; }
+</style>
+</head>
+<body>
+<header class="banner">
+  <img class="banner-art" src="img/banner-bird.jpg" alt="지도를 내려다보며 고개를 갸웃하는 흰 새">
+  <div class="banner-text">
+    <small>3주차 실습 · 바이브 코딩으로 GitHub 익히기</small>
+    <b>같이 날기</b>
+    <span>여행지는 위에서 둘러보고, 산책길은 새처럼 날아서 미리 걸어 보기</span>
+    <div class="banner-links">
+      <a href="https://github.com/DoyoSaee/weekend-places" target="_blank" rel="noopener">여행지도 저장소 ↗</a>
+      <a href="https://github.com/DoyoSaee/walk-courses" target="_blank" rel="noopener">산책지도 저장소 ↗</a>
+    </div>
+  </div>
+</header>
+<nav><div class="tabs" role="tablist">
+  <button role="tab" data-tab="weekend-places">여행지도<small>수업</small></button>
+  <button role="tab" data-tab="walk-courses">산책지도<small>개인</small></button>
+</div></nav>
+<iframe id="weekend-places" title="여행지도"></iframe>
+<iframe id="walk-courses" title="산책지도"></iframe>
+<script>
+  // 내 컴퓨터(localhost)에서는 옆 폴더의 앱을, 공개 주소에서는 각 앱의 GitHub Pages를 띄운다
+  const LOCAL = ['localhost', '127.0.0.1'].includes(location.hostname);
+  const appUrl = name => LOCAL ? name + '/' : 'https://doyosaee.github.io/' + name + '/';
+  const tabs = document.querySelectorAll('nav button');
+  function show(name) {
+    tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.tab === name));
+    document.querySelectorAll('iframe').forEach(f => {
+      const on = f.id === name;
+      f.classList.toggle('on', on);
+      if (on && !f.src) f.src = appUrl(name);
+    });
+    history.replaceState(null, '', '#' + name);
+  }
+  tabs.forEach(b => b.addEventListener('click', () => show(b.dataset.tab)));
+  show(location.hash.slice(1) === 'walk-courses' ? 'walk-courses' : 'weekend-places');
+</script>
+</body>
+</html>
